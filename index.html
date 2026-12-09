@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow-Rich Beauty Salon & Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{cream:'#FAF7F2',ink:'#1C1917',gold:'#C5A059',bronze:'#806128'},fontFamily:{serif:['"Playfair Display"','serif'],sans:['"Plus Jakarta Sans"','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+section{scroll-margin-top:7rem}
+.tick{display:flex;width:max-content;animation:tick 35s linear infinite}
+.tick:hover{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick{animation:none}}
+.btn{@apply inline-block rounded-full px-7 py-3.5 text-sm font-semibold transition}
+.gold{@apply bg-gold text-ink hover:brightness-110}
+.h2{@apply font-serif text-4xl md:text-5xl leading-tight}
+.wrap{@apply max-w-6xl mx-auto px-5}
+.field{@apply w-full bg-white border border-ink/15 rounded-lg px-4 py-3 text-base focus:border-gold outline-none}
+.photo{@apply w-full h-full object-cover}
+:focus-visible{outline:2px solid #C5A059;outline-offset:2px}
+</style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+
+<div class="fixed inset-x-0 top-0 z-30">
+<div class="bg-ink text-gold text-[11px] h-9 flex items-center overflow-hidden whitespace-nowrap"><div class="tick"><span class="shrink-0 pr-8">COMPLIMENTARY SCALP CONSULTATION WITH EVERY HAIR COUTURE BOOKING ✦ 15% OFF FIRST-TIME BRIDAL & VIP SUITE RESERVATIONS ✦ OPEN TUESDAY – SUNDAY • BEVERLY HILLS & INTERNATIONAL CONCIERGE ✦</span><span aria-hidden="true" class="shrink-0 pr-8">COMPLIMENTARY SCALP CONSULTATION WITH EVERY HAIR COUTURE BOOKING ✦ 15% OFF FIRST-TIME BRIDAL & VIP SUITE RESERVATIONS ✦ OPEN TUESDAY – SUNDAY • BEVERLY HILLS & INTERNATIONAL CONCIERGE ✦</span></div></div>
+<header class="bg-cream/80 backdrop-blur-xl border-b border-gold/30">
+  <div class="wrap h-20 flex items-center gap-3">
+    <button id="menu" class="lg:hidden text-2xl" aria-label="Open menu">☰</button>
+    <a href="#top" class="font-serif italic text-3xl mr-auto whitespace-nowrap">Glow-Rich</a>
+    <nav class="hidden lg:flex gap-6 text-sm mr-4"><a href="#services">Services & Menus</a><a href="#bridal">Bridal & VIP</a><a href="#experts">Meet The Experts</a><a href="#lookbook">Lookbook</a><a href="#book">Book Now</a></nav>
+    <button id="search" class="text-2xl" aria-label="Search services">⌕</button>
+    <button id="bag" class="text-sm font-semibold border border-gold rounded-full px-3 py-2 whitespace-nowrap">Bag (<span id="count">0</span>)</button>
+    <a href="#book" class="btn gold !hidden xl:!inline-block">Book Appointment</a>
+  </div>
+</header></div>
+<aside id="side" inert class="fixed inset-y-0 left-0 z-50 w-4/5 max-w-xs bg-cream p-7 -translate-x-full transition-transform duration-300" aria-label="Menu">
+  <button data-close class="text-3xl" aria-label="Close menu">×</button>
+  <nav class="flex flex-col gap-6 mt-8 font-serif text-2xl"><a data-close href="#services">Services & Menus</a><a data-close href="#bridal">Bridal & VIP</a><a data-close href="#experts">Meet The Experts</a><a data-close href="#lookbook">Lookbook</a><a data-close href="#book">Book Now</a></nav>
+  <a data-close href="#book" class="btn gold mt-10">Book Appointment</a>
+</aside>
+
+<main id="top">
+<section class="relative min-h-screen min-h-[100svh] flex items-end bg-ink text-cream">
+  <img class="photo absolute inset-0" src="https://images.pexels.com/photos/13068379/pexels-photo-13068379.jpeg" alt="Elegant salon interior" onerror="this.remove()">
+  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20"></div>
+  <div class="wrap relative w-full pb-28 pt-40">
+    <p class="inline-block border border-gold text-gold rounded-full px-4 py-1.5 text-xs">Premier Luxury Beauty & Wellness Sanctuary</p>
+    <h1 class="font-serif text-5xl md:text-8xl leading-[1.05] mt-6 max-w-4xl">Leave lit from within.</h1>
+    <p class="mt-6 max-w-xl font-light text-lg text-cream/85">Couture hair, restorative skin rituals and quiet, unhurried spa care, delivered by senior specialists.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="#book" class="btn gold">Reserve Your Experience</a>
+      <a href="#services" class="btn border border-cream/60 hover:bg-cream hover:text-ink">Explore Menu</a>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="wrap py-24">
+  <h2 class="h2">The service menu</h2>
+  <p class="mt-3 text-ink/70">All prices in US Dollars. Add as many rituals as you like.</p>
+  <input id="q" type="search" class="field mt-6 max-w-sm" placeholder="Search services" aria-label="Search services">
+  <div id="tabs" class="flex gap-2 overflow-x-auto py-8"></div>
+  <div id="cards" class="grid md:grid-cols-2 gap-x-14"></div>
+</section>
+
+<section id="bridal" class="bg-ink text-cream py-24">
+  <div class="wrap">
+    <h2 class="h2 text-gold">The Bridal & VIP Sanctuary</h2>
+    <p class="mt-4 max-w-xl text-cream/70">For the mornings and milestones that deserve a room of their own.</p>
+    <div class="grid md:grid-cols-2 gap-6 mt-12">
+      <article class="border border-gold/50 rounded-t-[10rem] px-7 pt-24 pb-9 text-center">
+        <h3 class="font-serif text-3xl">Bridal Glow Package</h3>
+        <p class="font-serif text-5xl text-gold my-5">$350</p>
+        <p class="text-cream/75">Bridal makeup, signature hair styling, radiance facial and a champagne welcome. 3 hours.</p>
+        <button data-add="bridal" class="btn gold mt-8">+ Add to Booking</button>
+      </article>
+      <article class="border border-gold/50 rounded-t-[10rem] px-7 pt-24 pb-9 text-center">
+        <h3 class="font-serif text-3xl">VIP Private Suite</h3>
+        <p class="font-serif text-5xl text-gold my-5">$300</p>
+        <p class="text-cream/75">A secluded suite with a dedicated host, refreshments and complete privacy. 2 hours; treatments are added separately.</p>
+        <button data-add="vip" class="btn gold mt-8">+ Add to Booking</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experts" class="wrap pt-24">
+  <div class="grid md:grid-cols-2 gap-5"><a href="#lookbook" class="relative block h-[28rem] rounded-[2rem] overflow-hidden bg-ink text-cream"><img class="photo object-cover object-top" loading="lazy" src="https://images.pexels.com/photos/39833232/pexels-photo-39833232.jpeg" alt="" onerror="this.remove()"><span class="absolute inset-0 bg-gradient-to-t from-ink to-transparent"></span><span class="absolute bottom-0 p-8"><span class="block font-serif text-4xl">Hair & Glow Stories</span><span class="block mt-2 text-sm">See the looks leaving our chairs.</span></span></a><a href="#team" class="relative block h-[28rem] rounded-[2rem] overflow-hidden bg-ink text-cream"><img class="photo" loading="lazy" src="https://images.pexels.com/photos/13068379/pexels-photo-13068379.jpeg" alt="" onerror="this.remove()"><span class="absolute inset-0 bg-gradient-to-t from-ink to-transparent"></span><span class="absolute bottom-0 p-8"><span class="block font-serif text-4xl">Meet Our Master Specialists</span><span class="block mt-2 text-sm">Choose the hands behind your ritual.</span></span></a></div>
+  <div id="team" class="grid md:grid-cols-3 gap-6 mt-14 scroll-mt-32"><article class="text-center"><div class="aspect-[4/5] rounded-[2rem] overflow-hidden bg-gold/20"><img class="photo object-cover object-top" loading="lazy" src="https://images.pexels.com/photos/38137024/pexels-photo-38137024.jpeg" alt="Amara" onerror="this.remove()"></div><h3 class="font-serif text-2xl mt-4">Amara</h3><p class="text-sm text-bronze">Hair Couture Director</p><button data-staff="Amara, Hair Couture Director" class="btn border border-gold mt-3">Book with Specialist</button></article><article class="text-center"><div class="aspect-[4/5] rounded-[2rem] overflow-hidden bg-gold/20"><img class="photo object-cover object-top" loading="lazy" src="https://images.pexels.com/photos/32078961/pexels-photo-32078961.jpeg" alt="Sofia" onerror="this.remove()"></div><h3 class="font-serif text-2xl mt-4">Sofia</h3><p class="text-sm text-bronze">Senior Aesthetician</p><button data-staff="Sofia, Senior Aesthetician" class="btn border border-gold mt-3">Book with Specialist</button></article><article class="text-center"><div class="aspect-[4/5] rounded-[2rem] overflow-hidden bg-gold/20"><img class="photo object-cover object-top" loading="lazy" src="https://images.pexels.com/photos/32498385/pexels-photo-32498385.jpeg" alt="Naomi" onerror="this.remove()"></div><h3 class="font-serif text-2xl mt-4">Naomi</h3><p class="text-sm text-bronze">Bridal Makeup Lead</p><button data-staff="Naomi, Bridal Makeup Lead" class="btn border border-gold mt-3">Book with Specialist</button></article></div>
+</section>
+
+<section id="lookbook" class="wrap py-24">
+  <h2 class="h2 mb-10">Lookbook</h2>
+  <div id="gallery" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+  <div id="reviews" class="grid md:grid-cols-3 gap-10 mt-20"></div>
+  <p class="text-xs text-ink/60 mt-8">Sample reviews shown for demonstration.</p>
+</section>
+
+<section id="book" class="bg-white border-y border-gold/30 py-24">
+  <div class="wrap grid lg:grid-cols-2 gap-12">
+    <div>
+      <h2 class="h2">Your appointment</h2>
+      <p class="mt-3 mb-8 text-ink/70">Our concierge confirms availability on WhatsApp.</p>
+      <div class="summary bg-cream rounded-2xl p-6"></div>
+    </div>
+    <form id="form" class="grid sm:grid-cols-2 gap-4 content-start">
+      <label class="text-sm">Preferred date<input id="date" type="date" class="field mt-1" required></label>
+      <label class="text-sm">Preferred time (salon local)<input id="time" type="time" class="field mt-1" min="09:00" max="19:00" required></label>
+      <label class="text-sm sm:col-span-2">Senior specialist
+        <select id="staff" class="field mt-1">
+          <option>No preference</option><option>Amara, Hair Couture Director</option><option>Sofia, Senior Aesthetician</option><option>Elena, Nail Artist</option><option>Marcus, Massage Therapist</option><option>Naomi, Bridal Makeup Lead</option>
+        </select></label>
+      <label class="text-sm">Your name<input id="name" class="field mt-1" autocomplete="name" required></label>
+      <label class="text-sm">Phone with country code<input id="phone" type="tel" class="field mt-1" autocomplete="tel" placeholder="+1 212 555 0100" pattern="\+?[0-9 ()\-]{7,20}" required></label>
+      <button class="btn gold sm:col-span-2 mt-2">Confirm & Send via WhatsApp</button>
+      <p id="msg" role="status" class="sm:col-span-2 text-sm text-bronze"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="bg-ink text-cream/80 pt-20 pb-40 text-sm">
+  <div class="max-w-2xl mx-auto px-5 text-center">
+    <p class="font-serif italic text-6xl text-gold">Glow-Rich</p>
+    <div class="grid grid-cols-2 gap-6 mt-12 text-left">
+      <nav class="flex flex-col gap-3"><a href="#services">Services & Menus</a><a href="#services" data-pick="Hair Couture">Hair Couture</a><a href="#services" data-pick="Luxury Nails">Luxury Nails</a><a href="#services" data-pick="Facials & Skin">Facials & Skin</a><a href="#services" data-pick="Spa & Massage">Spa & Massage</a></nav>
+      <nav class="flex flex-col gap-3"><a href="#bridal">Bridal Suite</a><a href="#experts">Meet The Experts</a><a href="#lookbook">Lookbook</a><a href="#book">Book Now</a><button id="wa" class="text-left text-gold">WhatsApp Concierge</button></nav>
+    </div>
+    <h2 class="font-serif text-2xl text-cream mt-14">Glow-Rich VIP Club Newsletter</h2>
+    <form id="club" class="mt-4 flex rounded-full bg-cream p-1.5"><input type="email" required aria-label="Email address" placeholder="Your email" class="min-w-0 flex-1 bg-transparent px-4 text-base text-ink outline-none"><button class="btn gold !py-2.5">Join</button></form>
+    <p id="joined" role="status" class="mt-3 text-gold"></p>
+    <div class="flex justify-center gap-4 mt-10 text-gold"><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="border border-gold rounded-full p-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".5"/></svg></a><a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok" class="border border-gold rounded-full p-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg></a><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="border border-gold rounded-full p-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-3 0-4 2-4 4v3H8v4h3v8"/></svg></a></div>
+    <div class="flex flex-wrap justify-center gap-2 mt-8"><span class="border border-cream/30 rounded-md px-3 py-1.5 text-xs">Visa</span><span class="border border-cream/30 rounded-md px-3 py-1.5 text-xs">Mastercard</span><span class="border border-cream/30 rounded-md px-3 py-1.5 text-xs">Amex</span><span class="border border-cream/30 rounded-md px-3 py-1.5 text-xs">Apple Pay</span><span class="border border-cream/30 rounded-md px-3 py-1.5 text-xs">Google Pay</span><span class="border border-cream/30 rounded-md px-3 py-1.5 text-xs">PayPal</span></div>
+    <p class="mt-10">1250 Glow-Rich Avenue, Suite 200<br>Beverly Hills, CA 90210, United States</p>
+    <p class="mt-3">Tuesday to Saturday: 9 AM – 8 PM<br>Sunday: 10 AM – 6 PM · Monday: closed</p>
+  </div>
+</footer>
+
+
+<div id="pill" class="fixed left-4 bottom-4 z-30 flex items-center gap-2 max-w-[calc(100%-2rem)] rounded-full bg-ink text-cream border-2 border-gold shadow-xl pl-4 pr-2 py-2 text-[11px]">
+  <button id="agency" class="text-left">Live Interactive Demo • Built by IkpekaGraphix Studio — Want this for your brand?</button>
+  <button onclick="this.parentElement.remove()" class="text-lg px-1 text-gold" aria-label="Dismiss">×</button>
+</div>
+
+<div id="shade" class="fixed inset-0 z-40 bg-ink/60 hidden"></div>
+<aside id="drawer" inert class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream p-6 overflow-y-auto translate-x-full transition-transform duration-300" aria-label="Booking summary">
+  <div class="flex justify-between items-center mb-6"><h2 class="font-serif text-2xl">Booking summary</h2><button id="close" class="text-3xl" aria-label="Close">×</button></div>
+  <div class="summary"></div>
+  <a id="go" href="#book" class="btn gold w-full text-center mt-8">Choose date and specialist</a>
+</aside>
+
+<script>
+// EDIT THIS ONE LINE: digits only, with country code
+const WHATSAPP = '234XXXXXXXXXX';
+
+const $ = id => document.getElementById(id);
+function openWA(message) {
+  const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message);
+  const w = window.open(url, '_blank');
+  if (w) w.opener = null; else location.href = url;
+}
+const S = [ // id, category, title, minutes, price, description
+ ['cut','Hair Couture','Signature Cut & Blowout',60,100,'Face-framing precision cut with a silk-finish blow-dry.'],
+ ['color','Hair Couture','Dimensional Colour & Gloss',150,200,'Hand-painted light and a mirror-shine glaze.'],
+ ['mani','Luxury Nails','Champagne Manicure',45,85,'Shaping, cuticle ritual, hand massage and flawless polish.'],
+ ['pedi','Luxury Nails','Rose Gel Pedicure',75,95,'Rose soak, exfoliation, mask and long-wear gel.'],
+ ['facial','Facials & Skin','24K Radiance Facial',60,120,'Gold-infused hydration with sculpting massage.'],
+ ['peel','Facials & Skin','Resurfacing Renewal',75,160,'Gentle exfoliating peel, calming mask and LED light.'],
+ ['swedish','Spa & Massage','Warm Oil Massage',60,110,'Long, slow strokes with botanical oils.'],
+ ['stone','Spa & Massage','Hot Stone Ritual',90,165,'Heated basalt stones to melt deep tension.'],
+ ['trial','Bridal Glam','Bridal Makeup Trial',90,150,'Design and test your wedding-day look.'],
+ ['bridal','Bridal Glam','Bridal Glow Package',180,350,'Makeup, hair styling, radiance facial and champagne welcome.'],
+ ['vip','Bridal Glam','VIP Private Suite',120,300,'Private suite and dedicated host; treatments extra.']
+].map(([id,cat,title,mins,price,desc]) => ({id,cat,title,mins,price,desc}));
+
+let bag = [], filter = 'All';
+const total = () => bag.reduce((n, id) => n + S.find(s => s.id === id).price, 0);
+
+function render() {
+  $('tabs').innerHTML = ['All', ...new Set(S.map(s => s.cat))].map(c =>
+    `<button data-cat="${c}" aria-pressed="${c===filter}" class="shrink-0 rounded-full border px-5 py-2 text-sm ${c===filter?'bg-ink text-cream border-ink':'border-ink/20'}">${c}</button>`).join('');
+  $('cards').innerHTML = S.filter(s => (filter==='All' || s.cat===filter) && (s.title+' '+s.cat+' '+s.desc).toLowerCase().includes($('q').value.trim().toLowerCase())).map(s => `
+    <article class="py-6 border-b border-gold/40">
+      <div class="flex justify-between gap-4 font-serif text-xl"><h3>${s.title}</h3><span>$${s.price}</span></div>
+      <p class="text-xs text-bronze mt-1">${s.mins} Mins</p>
+      <p class="text-sm text-ink/70 mt-2">${s.desc}</p>
+      <button data-add="${s.id}" class="mt-4 rounded-full border border-gold px-5 py-2 text-sm font-semibold ${bag.includes(s.id)?'bg-gold':''}">${bag.includes(s.id)?'✓ Added':'+ Add to Booking'}</button>
+    </article>`).join('') || '<p class="py-6">No services match. Try another word or choose All.</p>';
+  const rows = bag.map(id => { const s = S.find(x => x.id === id); return `
+    <div class="flex justify-between gap-3 py-3 border-b border-ink/10">
+      <div><p>${s.title}</p><button data-remove="${id}" class="text-xs text-bronze underline">Remove</button></div><b>$${s.price}</b></div>`; }).join('');
+  document.querySelectorAll('.summary').forEach(el => el.innerHTML =
+    (rows || '<p class="text-ink/60 py-3">No services yet. <a href="#services" data-close class="underline">Browse the menu</a> to add one.</p>') +
+    `<div class="flex justify-between pt-5 font-serif text-2xl"><span>Subtotal</span><span>$${total()}</span></div>`);
+  $('count').textContent = bag.length;
+}
+
+function drawer(open, id = 'drawer') {
+  [['drawer','translate-x-full'],['side','-translate-x-full']].forEach(([d, off]) => {
+    const on = open && d === id;
+    $(d).classList.toggle(off, !on);
+    $(d).inert = !on;
+  });
+  $('shade').classList.toggle('hidden', !open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  const {cat, add, remove, staff, pick} = t.dataset;
+  if (cat) { filter = cat; render(); }
+  if (pick) { filter = pick; $('q').value = ''; render(); }
+  if (add) { if (!bag.includes(add)) bag.push(add); render(); drawer(true); }
+  if (remove) { bag = bag.filter(x => x !== remove); render(); }
+  if (staff) { $('staff').value = staff; $('book').scrollIntoView(); $('msg').textContent = staff + ' selected.'; }
+  if (t.id === 'bag') drawer(true);
+  if (t.id === 'menu') drawer(true, 'side');
+  if (t.id === 'search') { filter = 'All'; render(); $('q').focus({preventScroll:true}); $('services').scrollIntoView(); }
+  if (t.id === 'close' || t.id === 'go' || 'close' in t.dataset) drawer(false);
+});
+$('q').oninput = () => { filter = 'All'; render(); };
+$('shade').onclick = () => drawer(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
+$('club').onsubmit = e => {
+  e.preventDefault(); e.target.reset();
+  $('joined').textContent = 'Thank you. Demo only: your email has not been saved.';
+};
+
+const now = new Date();
+$('date').min = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('date').onchange = () => {
+  const sunday = new Date($('date').value + 'T12:00').getDay() === 0;
+  $('time').min = sunday ? '10:00' : '09:00';
+  $('time').max = sunday ? '17:00' : '19:00';
+  const monday = new Date($('date').value + 'T12:00').getDay() === 1;
+  $('date').setCustomValidity(monday ? 'We are closed on Mondays. Choose Tuesday to Sunday.' : '');
+  if (monday) $('date').reportValidity();
+};
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (!bag.length) { $('msg').textContent = 'Add at least one service before sending.'; return; }
+  if (!$('name').value.trim()) { $('msg').textContent = 'Enter your name before sending.'; return; }
+  const items = bag.map(id => S.find(s => s.id === id)).map(s => `• ${s.title} (${s.mins} mins): $${s.price}`).join('\n');
+  const offer = bag.some(id => id === 'bridal' || id === 'vip') ? '\nPlease check my eligibility for 15% off first-time Bridal & VIP.' : '';
+  openWA(`*GLOW-RICH BOOKING RECEIPT*\n\n${items}\n\n*Subtotal: $${total()} USD*${offer}\n\nSpecialist: ${$('staff').value}\nDate: ${$('date').value}\nTime: ${$('time').value}\nName: ${$('name').value.trim()}\nPhone: ${$('phone').value}`);
+  $('msg').textContent = 'Press send in WhatsApp to complete your request.';
+};
+
+$('gallery').innerHTML = [
+ ['https://images.pexels.com/photos/39833232/pexels-photo-39833232.jpeg','Hair couture'],
+ ['https://images.pexels.com/photos/35836791/pexels-photo-35836791.jpeg','Editorial braids'],
+ ['https://images.pexels.com/photos/30294773/pexels-photo-30294773.png','Luxury nails'],
+ ['https://images.pexels.com/photos/32078961/pexels-photo-32078961.jpeg','Spa & facials'],
+ ['https://images.pexels.com/photos/9336024/pexels-photo-9336024.jpeg','Spa & body massage'],
+ ['https://images.pexels.com/photos/38137024/pexels-photo-38137024.jpeg','Signature styling'],
+ ['https://images.pexels.com/photos/32498385/pexels-photo-32498385.jpeg','Bridal glam'],
+ ['https://images.pexels.com/photos/13068379/pexels-photo-13068379.jpeg','The salon']]
+  .map(([src,alt]) => `<figure><div class="aspect-[3/4] bg-gold/20 overflow-hidden rounded-t-full"><img class="photo object-cover object-top" loading="lazy" src="${src}" alt="${alt}" onerror="this.remove()"></div><figcaption class="font-serif italic mt-2">${alt}</figcaption></figure>`).join('');
+$('reviews').innerHTML = [['The calmest hour of my month. My skin glowed for days.','Danielle R., New York'],['Immaculate colour and truly thoughtful service. Worth every dollar.','Priya S., London'],['My bridal look stayed perfect from the vows to the last dance.','Layla H., Dubai']]
+  .map(([q,who]) => `<blockquote><p class="text-gold tracking-widest" aria-label="5 out of 5 stars">★★★★★</p><p class="font-serif text-xl my-3">“${q}”</p><footer class="text-sm text-ink/60">${who}</footer></blockquote>`).join('');
+
+$('wa').onclick = () => openWA('Hello Glow-Rich, I would like to make an enquiry.');
+$('agency').onclick = () => openWA('Hi IkpekaGraphix Studio! I just tested your Glow-Rich Salon & Spa interactive demo and I want a custom web app like this for my brand.');
+render();
+</script>
+</body>
+</html>
